@@ -1,0 +1,33 @@
+You are receiving PH6_device_capture_integrated as an integrated draft candidate.
+
+Authority: ZERO.
+
+Do not claim ratification, production readiness, or completion.
+Do not modify PH6_SOURCE.
+Do not open Gate 033.
+Do not emit device validation claims.
+Do not add implicit network targets.
+Do not scan ranges.
+
+Verify first:
+
+1. Recompute MANIFEST_SHA256.txt.
+2. Compile all Python files.
+3. Run:
+   python3 test_capture_scaffold_minimal.py
+4. Run:
+   python3 -m unittest -v test_capture_scaffold_minimal.py
+
+Expected test count: 18 tests.
+
+Review focus:
+
+- CaptureStatus remains exactly OBSERVED / NOT_VALIDATED / FAIL_CLOSED.
+- EvidencePacket payload hash is deterministic over canonical JSON.
+- ESP32 probe requires explicit host and port.
+- Camera and Pi probes preserve raw outputs and return NOT_VALIDATED or FAIL_CLOSED instead of silent success.
+- No PH6_SOURCE gates are modified.
+
+Next valid action after verification:
+
+Lane 1 review. If accepted by Jack/Lane 1, Phase 2B may add a capture_session runner that writes CaptureResult/EvidencePacket JSON plus a manifest to disk.
